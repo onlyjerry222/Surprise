@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy GF Day</title>
+  <style>
+    * {
+      margin: 0; padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #fff;
+      color: #222;
+      overflow-x: hidden;
+    }
+
+    .center {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #questionScreen, #introScreen {
+      min-height: 100vh;
+      flex-direction: column;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-bottom: 20px;
+      color: #ff5ca2;
+    }
+
+    select, button {
+      padding: 12px 20px;
+      font-size: 1em;
+      border-radius: 8px;
+      border: none;
+      margin-top: 20px;
+    }
+
+    button {
+      background-color: #ff5ca2;
+      color: white;
+      cursor: pointer;
+    }
+
+    #loading {
+      display: none;
+      margin-top: 20px;
+    }
+
+    #introScreen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 1s ease-in-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    .banner-image {
+      width: 100%;
+      max-height: 300px;
+      background: url('banner.jpg') center/cover no-repeat;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,1), rgba(0,0,0,0));
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1), rgba(0,0,0,0));
+      margin-top: 40px;
+    }
+
+    .scroll-arrow {
+      opacity: 0;
+      font-size: 2em;
+      color: #ff5ca2;
+      margin-top: 30px;
+      animation: fadeInArrow 1s ease 2s forwards, bounce 1.2s infinite 3s;
+    }
+
+    @keyframes fadeInArrow {
+      to { opacity: 1; }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(10px); }
+    }
+
+    .section {
+      min-height: 100vh;
+      padding: 80px 20px;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: 1s;
+    }
+
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .photo-card {
+      width: 350px;
+      height: 300px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      overflow: hidden;
+      animation: slideIn 1s ease-out;
+      margin-bottom: 40px;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @keyframes slideIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    h2 {
+      font-size: 2em;
+      margin-bottom: 20px;
+      color: #ff5ca2;
+    }
+
+    p {
+      font-size: 1.1em;
+      max-width: 600px;
+      margin: 0 auto 60px;
+    }
+
+    .surprise {
+      font-size: 2em;
+      font-weight: bold;
+      color: #ff5ca2;
+      text-align: center;
+      display: none;
+      margin-top: 100px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="questionScreen" class="center">
+    <h1>Kapan GF Day itu?</h1>
+    <select id="answerSelect">
+      <option disabled selected>Pilih jawabanmu</option>
+      <option>14 Februari</option>
+      <option>1 Agustus</option>
+      <option>21 Juni</option>
+      <option>25 Desember</option>
+    </select>
+    <button onclick="checkAnswer()">Kirim</button>
+    <div id="loading">Loading...</div>
+  </div>
+
+  <div id="introScreen" class="center">
+    <h1>Selamat datang di Hari Kamu</h1>
+    <p>Hari ini bukan tentang dunia. Hari ini tentang kamu.</p>
+    <div class="banner-image"></div>
+    <div class="scroll-arrow">↓</div>
+  </div>
+
+  <div class="section" id="photoSection">
+    <div class="photo-card">
+      <img src="photo.jpg" alt="Our Photo" />
+    </div>
+    <h2 id="gfName">Cahaya (Mutiara aw >///<)</h2>
+    <p id="gfStory1">Cukup susah ditebak, kadang kelakuannya selalu berbeda tapi disitulah letak lucunya >///<</p>
+  </div>
+
+  <div class="section" id="finalSection">
+    <h2>Kenapa semua ini dibuat?</h2>
+    <p id="gfStory2">Karena kamu adalah alasan setiap hari terasa istimewa, bahkan ketika kita hanya duduk diam dan berbicara tentang hal-hal kecil.</p>
+    <div class="surprise">💖 SURPRISE! 💖</div>
+  </div>
+
+  <script>
+    function checkAnswer() {
+      const select = document.getElementById("answerSelect");
+      const answer = select.value;
+      const loading = document.getElementById("loading");
+
+      if (!answer) return;
+
+      loading.style.display = "block";
+
+      setTimeout(() => {
+        loading.style.display = "none";
+        if (answer === "1 Agustus") {
+          document.getElementById("questionScreen").style.display = "none";
+          document.getElementById("introScreen").style.display = "flex";
+        } else {
+          alert("Ups, salah! Coba lagi ya.");
+        }
+      }, 2000);
+    }
+
+    const sections = document.querySelectorAll('.section');
+    window.addEventListener('scroll', () => {
+      sections.forEach(sec => {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+          sec.classList.add('visible');
+        }
+      });
+
+      const surprise = document.querySelector('.surprise');
+      const last = document.getElementById('finalSection');
+      if (last.getBoundingClientRect().top < window.innerHeight - 100) {
+        surprise.style.display = "block";
+      }
+    });
+  </script>
+</body>
+</html>
